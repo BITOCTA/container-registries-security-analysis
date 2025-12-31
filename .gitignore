@@ -1,0 +1,17 @@
+*.pdf
+*.key
+*.pub
+sbom.spdx.json
+
+# Harbor runtime data and installers
+harbor/harbor-data/
+harbor/harbor-offline-installer-*.tgz
+harbor/harbor.v*.tar.gz
+harbor/harbor/harbor.v*.tar.gz
+harbor/common/config/
+# Test results (generated)
+results/
+
+**.DS_Store**
+# Backup files
+*.bak

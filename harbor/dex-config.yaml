@@ -1,0 +1,49 @@
+# Dex OIDC Provider Configuration for Harbor Validation Tests
+# This configures Dex as an identity provider for testing Harbor's OIDC integration
+
+issuer: http://localhost:5556/dex
+
+storage:
+  type: memory
+
+web:
+  http: 0.0.0.0:5556
+
+# OAuth2 client for Harbor
+staticClients:
+  - id: harbor-client
+    secret: harbor-secret
+    name: 'Harbor'
+    redirectURIs:
+      - 'http://localhost/c/oidc/callback'
+
+# Enable password grants for testing
+oauth2:
+  passwordConnector: local
+
+# Static users for testing (no external IdP needed)
+enablePasswordDB: true
+staticPasswords:
+  - email: "testuser@example.com"
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"  # password: "password"
+    username: "testuser"
+    userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
+  - email: "admin@example.com"
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"  # password: "password"
+    username: "oidc-admin"
+    userID: "41331323-6f44-45e6-b3b9-2c4b60c02be5"
+
+# Connectors (using local password DB)
+connectors: []
+
+# Token expiry
+expiry:
+  idTokens: "24h"
+  authRequests: "24h"
+  deviceRequests: "5m"
+  signingKeys: "6h"
+
+# Logger
+logger:
+  level: "debug"
+  format: "text"
