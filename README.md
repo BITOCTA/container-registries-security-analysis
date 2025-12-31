@@ -147,21 +147,10 @@ tests/
 
 ## Per-Registry Documentation
 
-- [Harbor Tests](harbor/TESTS.md) - Full test definitions for Harbor
-- [Docker Hub Tests](dockerhub/TESTS.md) - Full test definitions for Docker Hub
-- [ECR Tests](ecr/TESTS.md) - Full test definitions for ECR
+- [Harbor Tests](harbor/README.md) - Full test definitions for Harbor
+- [Docker Hub Tests](dockerhub/README.md) - Full test definitions for Docker Hub
+- [ECR Tests](ecr/README.md) - Full test definitions for ECR
 
-## Key Findings
-
-See [FINDINGS.md](FINDINGS.md) for detailed cross-registry comparison and recommendations.
-
-### Summary
-
-| Registry | Total Tests | Enforcement | Key Strength |
-|----------|-------------|-------------|--------------|
-| Harbor | 46 | Native pull blocking | Most comprehensive |
-| Docker Hub | 30 | External only | Docker Scout integration |
-| ECR | 28 | External only | AWS service integration |
 
 ## Prerequisites
 
@@ -173,22 +162,3 @@ See [FINDINGS.md](FINDINGS.md) for detailed cross-registry comparison and recomm
 - ORAS 1.x
 - curl, jq
 
-### Per-Registry Requirements
-
-| Registry | Requirements |
-|----------|-------------|
-| Harbor | Local instance (use `harbor/setup.sh`) |
-| Docker Hub | Personal Access Token |
-| ECR | AWS CLI configured with valid credentials |
-
-## Output
-
-Test results are saved to `tests/results/` with timestamped logs and reports.
-
-```bash
-results/
-├── harbor_YYYYMMDD_HHMMSS.log
-├── dockerhub_YYYYMMDD_HHMMSS.log
-├── ecr_YYYYMMDD_HHMMSS.log
-└── all_YYYYMMDD_HHMMSS.log
-```
